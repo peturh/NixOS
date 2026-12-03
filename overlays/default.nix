@@ -31,6 +31,18 @@
           });
         })
       ];
+    # Lutris 0.5.23 (released 2026-11-25) is on nixpkgs master but hasn't
+    # reached nixos-unstable yet. Drop this once the flake's nixpkgs has it.
+    lutris-unwrapped = prev.lutris-unwrapped.overrideAttrs (old:
+      assert prev.lib.versionOlder old.version "0.5.23"; rec {
+        version = "0.5.23";
+        src = prev.fetchFromGitHub {
+          owner = "lutris";
+          repo = "lutris";
+          tag = "v${version}";
+          hash = "sha256-3kR7I9vG7bWbuqn5luomn3f6nuJIc+9z90NLXRFolRY=";
+        };
+      });
     # khal (DMS calendar events) declares a `man` output, but sphinxHook only
     # runs the html builder now, so the build fails on the missing output.
     khal = prev.khal.overrideAttrs (old: {
