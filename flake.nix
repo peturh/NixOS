@@ -66,10 +66,10 @@
     # llm-agents.nix — numtide's daily-updated packaging of AI agent tools.
     # Used here for claude-desktop (the Claude.ai desktop app). It's the
     # maintained successor to the archived Mowerick/claude-desktop-nix flake.
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Deliberately NOT following our nixpkgs: llm-agents tracks a newer
+    # nixpkgs than we pin (e.g. needs rust_1_100) and fails to evaluate
+    # against ours. Its own pin is also what numtide's binary cache is built from.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs = {
